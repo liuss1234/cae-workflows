@@ -17,6 +17,7 @@
 | [cfd-preprocessing](skills/cfd-preprocessing/SKILL.md) | 几何清理、区域命名、网格/y+ 策略与质量审查 | 不包含求解及后处理 |
 | [freecad-gmsh-qflux](skills/freecad-gmsh-qflux/SKILL.md) | FreeCAD 到 Gmsh 到米制多区 CGNS，再到 QFlux 回读 | 附七叶风扇 FCStd 和前处理脚本；不启动求解 |
 | [qflux-liquid-cooling](skills/qflux-liquid-cooling/SKILL.md) | 多支路液冷管路水力模板、求解和偏流统计 | 矩形流道演示；不自动包含共轭换热或真实冷板 |
+| [liquid-cooling-kb](skills/liquid-cooling-kb/SKILL.md) | 液冷 CHT 知识库：按 S0–S8 推进 CPU 冷板、储能与芯片液冷的几何、网格、求解验收和复盘 | 面向可复用的共轭传热工程知识与复核；不替代 qflux-liquid-cooling 的多支路水力模板；案例数字只适用于卡片中的工况 |
 | [ceiling-fan-cfd](skills/ceiling-fan-cfd/SKILL.md) | 吊扇保形清理、试验室流体域、STAR/Gmsh 网格、QFlux MRF 和检测量交付 | 经验参数化入口；新产品需重新复核几何、标面、工况和商业 API 版本 |
 | [qflux-slurm](skills/qflux-slurm/SKILL.md) | 复用目标超算 Slurm 脚本，隔离核数工况、登记作业号并汇总并行耗时 | 辅助工具不提交作业；多节点、GPU 和混合并行需单独适配 |
 <!-- WORKFLOWS:END -->
