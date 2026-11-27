@@ -3,7 +3,7 @@ name: cfd-preprocessing
 description: "Plan and review CFD preprocessing for engineering simulations: geometry cleanup, domain decomposition, meshing, boundary regions, quality checks, and solver-ready handoff. Use when a user asks for CFD setup before solving, mesh strategy, preprocessing automation, or a mesh-quality/report review; do not use for post-processing-only requests."
 metadata:
   short-description: CFD 几何、网格和边界区域前处理
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # CFD 前处理
@@ -41,6 +41,6 @@ metadata:
 
 涉及具体网格质量指标、y+、边界层和软件差异时，按需读取 [references/mesh-quality-and-yplus.md](references/mesh-quality-and-yplus.md)。
 
-需要对 STEP/IGES/BREP 做可重复的基础清理时，可使用 [scripts/clean_cad_geometry.py](scripts/clean_cad_geometry.py)。该脚本依赖 Gmsh OCC，默认不覆盖输入文件；运行前确认几何特征删除或保留决策已经得到工程确认。
+需要对 STEP/IGES/BREP 做可重复的基础清理时，可使用 [scripts/clean_cad_geometry.py](scripts/clean_cad_geometry.py)。该脚本依赖 Gmsh OCC，默认不覆盖输入文件；`removeAllDuplicates` 默认关闭，因为它可能触发最高维实体的布尔碎片化。脚本报告导入后基线、修复前后实体数、包围盒、面积/体积和面边关联；这些结果用于筛查，不能证明 B-rep 完全有效，也不会自动补齐任意缺面或推断设计意图。运行前确认几何特征删除或保留决策已经得到工程确认。
 
 脚本的安装、参数和故障排查见 [references/clean-cad-geometry-guide.md](references/clean-cad-geometry-guide.md)。

@@ -15,6 +15,7 @@ All notable repository-level changes are recorded here. Releases follow Semantic
 
 ### Changed
 
+- Expand Gmsh OCC CAD cleanup diagnostics and make Boolean-fragmenting duplicate removal opt-in.
 - Installation guidance now covers DeepSeek Harness (`DSH_HOME/skills`, default `~/.dsh/skills`) next to Codex in the README and the per-skill installation and portability notes.
 
 ## v1.0.1 - 2026-11-07
