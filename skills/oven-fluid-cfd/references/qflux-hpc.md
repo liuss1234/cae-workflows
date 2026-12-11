@@ -15,7 +15,7 @@
 <QFlux-Python> <案例>/tools/qflux_oven.py inspect --case <案例> --output checks/readback_R01
 ```
 
-两个命令分别启动新进程。比较CAD→CGNS→QFX的区/边界名称、数量、面数、归属、bbox和CGNS哈希；inspect从实际管理器和保存的settings.json自动核对入口速度、方向、出口压力、稳态/能量/重力、密度黏度和湍流子型/近壁。另从settings.json逐项复核离散、松弛、初始场、监控定义和残差准则；不能把自动断言清单当成全部设置。读回正确才登记input_ready。自动设置仅单流体无接口等温；传热/回风全域/多材料须扩展且单独验收。
+两个命令分别启动新进程。比较CAD→CGNS→QFX的区/边界名称、数量、面数、归属、bbox和CGNS哈希；inspect从实际管理器和保存的settings.json自动核对入口速度、方向、出口压力、稳态/能量/重力、密度黏度和湍流子型/近壁。另从settings.json逐项复核离散、松弛、初始场、监控定义和残差准则；不能把自动断言清单当成全部设置。读回正确才登记input_ready。自动设置仅单流体无接口等温；传热/回风全域/多材料须扩展且单独验收。导入只用带显式分区与边界名的 CGNS：MSH 解析路径会丢弃全部 physical groups（本机实测两个零连通立方体也合并为 1 区 1 面组），若把 STAR 之外的网格改走 MSH，必须改写成多区 CGNS 再导入。
 
 若网格passed:false，默认不准设置；仅当已有用户诊断授权文件、原因、源网格哈希一致时允许明确标记为诊断。授权不改变网格失败报告，设置check的passed也只表示设置核对通过。
 
