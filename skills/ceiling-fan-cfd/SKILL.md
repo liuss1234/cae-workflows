@@ -2,7 +2,7 @@
 name: ceiling-fan-cfd
 description: 建立和复核吊扇试验室CFD案例，涵盖保形几何清理、内外屏流体域、Gmsh命名表面、STAR多面体棱柱层、QFlux稳态MRF、检测面风量和真实结果交付；适用于多款吊扇复算、网格失败及底壳或吊杆失真排查。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 吊扇 CFD 试验工作流
@@ -21,7 +21,7 @@ metadata:
 |---|---|
 | 保形清理、填腔、底壳/叶型、STEP异常 | [几何](references/geometry.md)；FreeCAD运行 `scripts/cad_audit.py`，保存深度检查诊断 |
 | 试验室、MRF包络、安装位置和检测面 | [流体域](references/domain.md)；`build_room_domain.py`接收已清理、统一轴的产品 |
-| Gmsh表面、STAR多面体和五层覆盖 | [网格](references/mesh.md)；`gmsh_surfaces.py`检查/显式标面，`render_star_macro.py`生成宏，`check_poly_mesh.py`独立核对CGNS |
+| Gmsh表面、STAR多面体和五层覆盖 | [网格](references/mesh.md)；`gmsh_surfaces.py`检查/显式标面，`render_star_macro.py`生成宏，`check_poly_mesh.py`独立核对CGNS。导入 QFLUX 时双区必须用多区 CGNS：msh 解析器会丢弃全部 physical groups（实测零连通两体也合并为 1 区 1 面组），CGNS 用安装目录 `qxcgns340.dll` 写 |
 | QFlux设置、MCP/后台、独立回读、远端 | [求解](references/solver.md)；`qflux_adapter.py`配置/回读，`fan_case.py run`运行显式命令清单 |
 | 监控、残差、守恒、真实云图与比较 | [验收](references/results.md)；`analyze_history.py`统计实际历史 |
 | 成对QFX/DAT、历史及多款交付 | `fan_case.py pack/verify`按显式清单打包并核对SHA256 |

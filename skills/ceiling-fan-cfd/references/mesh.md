@@ -25,3 +25,14 @@ STAR宏采用Surface Remesher + Polyhedral + Prism Layer，逐部件网格，两
 检查正体积、闭合、CAD体积差、边界完整、原生Volume/SkewnessAngle/FaceValidity；跨软件同名质量可能定义不同。五层覆盖不等于网格无关性。
 
 吊杆失真曾来自0.12m远场尺寸误用到固定件。对固定件和转子内固定杆段加局部控制，核对实际杆径/覆盖长、边长P95/max、半径偏差和截面。4mm仅为历史示例，按真实杆径保留足够环向单元。修改几何后重新检查CAD→表面→体网格来源链。
+
+## QFLUX 导入：双区必须走多区 CGNS
+
+本机 QFLUX 的 msh 解析器不恢复 Gmsh 的 physical groups。实测两个相距 1 m、零连通的立方体（各有独立 Physical Volume 与 Physical Surface）导入后仍合并为 1 个 `zone-0` 和 1 个 `bc-1`，`$PhysicalNames` 名称全部丢弃；`fileTypeEnum` 只有 `msh`，没有独立 gmsh 类型，界面「Gmsh file (*.msh)」与「fluent file (*.msh)」是同一个解析器。因此：
+
+- MSH 只用于单区单面组的拓扑检查；双区旋转域 + 命名边界必须写显式多区 CGNS，没有等价 MSH 路径。
+- 用安装目录自带 `qxcgns340.dll` 写 CGNS（本机 `cgsize_t` 为 8 字节），接口节点在两个 Zone 各存一份，每个 Physical Surface 只归入其实际外表面的那一区。
+- 正体积四面体统计三角面出现次数提外表面：1 次=外表面、2 次=内部面、>2 次=非流形，直接报错停止。
+- 写完必须两级回读：h5py 独立核对节点/单元/面数/包围盒/有向体积，再在 QFLUX 导入后回读区名、边界名、面数与位置。
+
+已验证的参照量：33 万单元双区网格转 14.6 MB CGNS，导入得到 `rotating_zone`（264,090 面）+ `static_zone`（447,858 面）与 6 个命名边界，独立回读 31 项 0 失败。通用方法与 API 坑点见 `freecad-gmsh-qflux/references/qflux-handoff.md` 的「格式经验」。

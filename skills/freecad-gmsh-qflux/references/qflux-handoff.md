@@ -28,6 +28,16 @@ mm → m 要对节点坐标乘 0.001。面积乘 1e-6，体积乘 1e-9。仅改�
 - 本机已验证 `cg_units_write(2,2,2,2,3)` 表示 kg、m、s、K、rad。长度坐标也实际缩放。按 CGNS 名称长度限制保持名称不超过 32 字节。
 - 手工用 h5py 拼 HDF5 节点曾得到目标软件无法读取的文件。h5py 可用于独立回读，但不以“HDF5 可打开”证明 CGNS 合规。标准写入后还需 Gmsh 和 QFlux 回读。
 
+### 本机 2026-12 实测：MSH 的 physical groups 必然丢失
+
+- `qfxPyApi/qxcmd.pyi` 的 `fileTypeEnum` 只有 `msh`，没有独立的 `gmsh` 类型；界面「fluent file (*.msh …)」与「Gmsh file (*.msh)」只是文件过滤器，背后是同一个解析器，选哪个结果相同。
+- 探针实验：两个相距 1 m、零连通的 1×1×1 立方体（289 节点，zoneA 414 tet + zoneB 378 tet，wallA 264 tri + wallB 258 tri）。`ICmdImportMesh` 导入后得到 1 个 `zone-0`（792 单元合并）、1 个 `bc-1`（522 面合并），`$PhysicalNames` 四条名称全部丢弃。两个体不连通仍被压成一区，说明导入器不按连通性分组，而是整体合并。
+- 真实双区网格（3.59M 单元）同样只得到 `zone-0` 与 `bc-1`（25,016 面），与探针结论一致。
+- 结论：MSH 路径只能做单区单面组的拓扑最小验证；双区 MRF 与命名边界**必须**用多区 CGNS，没有等价的 MSH 路径。
+- 写 CGNS 用安装目录自带的 `qxcgns340.dll`（本机实测 `cgsize_t` 为 8 字节），不要换其他 CGNS 库，也不要手工用 h5py 拼节点。换库前必须重新确认 ABI 与单位表。
+- 转换要点：只读打开 MSH，按 Physical Volume 拆 Zone；由正体积四面体统计三角面出现次数提取外表面（1 次=外表面，2 次=内部面，>2 次=非流形直接报错）；接口节点在两个 Zone 各存一份；每个 Physical Surface 只归入其实际作为外表面的那一区；写完后用 h5py 独立回读核对节点数、单元数、面数、包围盒与有向体积。
+- 本机实测结果：33 万单元双区网格转换为 14.6 MB CGNS，导入回读得到 `rotating_zone`（264,090 面）与 `static_zone`（447,858 面），以及 6 个命名边界（`interface_1`/`rotor`/`rod_1`、`interface_2`/`inlet`/`outlet`/`walls`/`rod_2`）；独立 h5py 回读 31 项检查 0 失败，界面几何位置核对 inlet 在 z=3.0 顶面、outlet 在 z=0 地面、walls 在 x/y=±2.0。
+
 ## QFlux 组织规则
 
 同一流路的三个网格区在本例中放在一个流体求解计算域 `fluid` 下。旋转运动应分配给 `fluid_rotating`；不必为了显示三个网格区而创建三个独立求解计算域。
@@ -91,3 +101,15 @@ $handoffScript = 'skills/freecad-gmsh-qflux/scripts/qflux_handoff.py'
 以安装目录 `qfxPyApi/*.pyi` 为准。此版本已使用：`qxapp.initialize()`、`getActiveModel()`、`ICmdImportMesh`、`ICmdSetRegionName`、`ICmdSetRegionZone`、`ICmdSetBoundaryCondition(BC, Property)`、`ICmdSaveCase`、`ICmdOpenCase`、`ICmdExportCaseJson`。
 
 保存采用 `fileType=1` 与 `ESaveCasePersistence.ProjectFile`；回读采用 `onlyLoadCase=True`。脚本未调用任何启动求解命令。
+
+## QFlux API 调用高频坑点（2026-12 实测）
+
+1. **实时模式不要用 `run_command` 启动独立 QFLUX/API 进程**：该进程不同步当前窗口，连接失败也不能回退后台；改用 `qflux_execute` 或绑定 GUI 的 MCP 工具。
+2. **先探活再执行长脚本**：`run_qfx_python` 异常时，先用一条最小 `qflux_execute` 指令验证 GUI 通道，避免把通道故障误判为接口错误。
+3. **按报错签名改参，不追加默认空值**：`ICmdOpenData` / `ICmdOpenDataParameter` 多传 `[]` 或 `False` 会失败；`ICmdExportFileParameter` 传“参数对象 + `[0]`”失败；保存类接口存在“参数对象 + 枚举”与“仅参数对象”两种签名，多传位置参数即 `TypeError`。
+4. **外层 `ok:true` 不是业务成功**：业务 JSON 位于 `stdout` 字符串中，需二次解析后再核对键名与字段。
+5. **导出/保存的成功提示不等于成功**：错误文本里的“已导出”不可作为依据；即使返回 `ok`、`path`、`bytes`，也要回读文件是否存在、非零、可解析。
+6. **`Solver is running` 不是完成**：记录 `TaskId` 与 `State`，MCP 服务恢复后重查同一任务，再判断保存或后处理。
+7. **退出码不可单独采信**：同一脚本首次 1、第二次 0 时，保留两次完整输出做差异对比，并对落盘结果独立验收。
+8. **结论限定执行环境**：实时 GUI 结论绑定宿主标识（如 `gui-20268`）；后台只读的 `checked=true` 只覆盖文件回读，不证明 GUI 状态、接口耦合或求解收敛。
+9. **对象创建后回读身份**：切片等对象创建返回 `ok` 后，回读 `names` 与范围元数据，以回读值作为创建证据。
