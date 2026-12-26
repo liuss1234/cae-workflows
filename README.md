@@ -19,6 +19,7 @@
 | [qflux-liquid-cooling](skills/qflux-liquid-cooling/SKILL.md) | 多支路液冷管路水力模板、求解和偏流统计 | 矩形流道演示；不自动包含共轭换热或真实冷板 |
 | [ceiling-fan-cfd](skills/ceiling-fan-cfd/SKILL.md) | 吊扇保形清理、试验室流体域、STAR/Gmsh 网格、QFlux MRF 和检测量交付 | 经验参数化入口；新产品需重新复核几何、标面、工况和商业 API 版本 |
 | [qflux-slurm](skills/qflux-slurm/SKILL.md) | 复用目标超算 Slurm 脚本，隔离核数工况、登记作业号并汇总并行耗时 | 辅助工具不提交作业；多节点、GPU 和混合并行需单独适配 |
+| [kiln-combustion-cht](skills/kiln-combustion-cht/SKILL.md) | 工业窑炉多区稳态燃烧与共轭传热后处理及报告整理：工况梳理、STAR 宏切面/流线截图、单工况 PPT | 面向已有网格与算例结果的材料整理；砖垛表面显示受限时用固体切面替代，不替代收敛验收 |
 <!-- WORKFLOWS:END -->
 
 烘箱供风腔和多排风嘴使用 `oven-fluid-cfd`；通用案例优先从 `cfd-case-workflow` 开始；散热风机和轴流风扇使用 `fan-cfd`；吊扇试验室复算使用 `ceiling-fan-cfd`。每个技能的 `SKILL.md` 负责入口和路由，详细方法放在对应 `references/`。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "窑炉燃烧与共轭传热报告"
+  short_description: "多区窑炉稳态燃烧 CHT 后处理与单工况报告整理"
+  default_prompt: "使用 $kiln-combustion-cht，把已完成的窑炉燃烧算例整理成单工况工况与结果报告，并导出所需后处理图。"

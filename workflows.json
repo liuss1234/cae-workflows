@@ -137,6 +137,12 @@
       "cli_entries": [
         "slurm_scaling"
       ]
+    },
+    {
+      "name": "kiln-combustion-cht",
+      "summary": "工业窑炉多区稳态燃烧与共轭传热后处理及报告整理：工况梳理、STAR 宏切面/流线截图、单工况 PPT",
+      "boundary": "面向已有网格与算例结果的材料整理；砖垛表面显示受限时用固体切面替代，不替代收敛验收",
+      "cli_entries": []
     }
   ]
 }
