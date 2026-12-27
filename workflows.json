@@ -113,6 +113,12 @@
       ]
     },
     {
+      "name": "liquid-cooling-kb",
+      "summary": "液冷 CHT 知识库：按 S0–S8 推进 CPU 冷板、储能与芯片液冷的几何、网格、求解验收和复盘",
+      "boundary": "面向可复用的共轭传热工程知识与复核；不替代 qflux-liquid-cooling 的多支路水力模板；案例数字只适用于卡片中的工况",
+      "cli_entries": []
+    },
+    {
       "name": "ceiling-fan-cfd",
       "summary": "吊扇保形清理、试验室流体域、STAR/Gmsh 网格、QFlux MRF 和检测量交付",
       "boundary": "经验参数化入口；新产品需重新复核几何、标面、工况和商业 API 版本",
