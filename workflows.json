@@ -20,6 +20,32 @@
       "cli_entries": []
     },
     {
+      "name": "enclosure-cht-cfd",
+      "summary": "风冷机箱与工艺气路共轭传热：保流道清理、STAR 切割体、QFlux 回读、MCP 原生出图、通风和热收支对比",
+      "boundary": "稳态常物性诊断；脚本不自动求解，合成示例不代表产品验证，不预测分离纯度",
+      "cli_entries": [
+        "cad_audit",
+        "qflux_check",
+        "mcp_view",
+        "vent",
+        "report",
+        "self_test"
+      ],
+      "self_test": "scripts/self_test.py",
+      "required_package_files": [
+        "assets/plan.demo.json",
+        "assets/results.demo.json",
+        "assets/review-sheet.md",
+        "scripts/briefing.py",
+        "references/geometry.md",
+        "references/mesh.md",
+        "references/qflux.md",
+        "references/mcp.md",
+        "references/report.md",
+        "references/validation.md"
+      ]
+    },
+    {
       "name": "oven-fluid-cfd",
       "summary": "烘箱供风域抽取、保形简化、挡片恢复、STAR切割体层覆盖、QFlux/Slurm诊断及逐出口风量统计",
       "boundary": "供风腔与多排风嘴；附真实失败/未收敛记录，不代替传热、回风全域或精度验证",

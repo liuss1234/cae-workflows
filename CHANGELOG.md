@@ -6,6 +6,7 @@ All notable repository-level changes are recorded here. Releases follow Semantic
 
 ### Added
 
+- Add `enclosure-cht-cfd` for enclosure/process-air conjugate heat transfer, offline QFlux readback checks, native MCP views, bidirectional ventilation and diagnostic reports using synthetic inputs.
 - `tools/install_skills.py` installs any subset of `skills/` into the Codex or DeepSeek Harness skill root, verifies that each `SKILL.md` name matches its directory, and skips existing targets unless `--force` is given.
 
 ### Fixed

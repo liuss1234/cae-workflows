@@ -1,0 +1,121 @@
+{
+  "basis": "actual_L_min",
+  "pressure_basis": "synthetic",
+  "ambient_C": 20,
+  "pump_C": 42,
+  "iterations": 800,
+  "save_every": 100,
+  "inter_region": 0,
+  "air_region": "Air",
+  "regions": {
+    "Air": {
+      "kind": "fluid",
+      "zones": [
+        "Box",
+        "RotorGap"
+      ],
+      "pressure_abs_Pa": 101325,
+      "material": "AirRoom"
+    },
+    "Line": {
+      "kind": "fluid",
+      "zones": [
+        "Channel"
+      ],
+      "pressure_abs_Pa": 160000,
+      "material": "AirHot"
+    },
+    "Metal": {
+      "kind": "solid",
+      "zones": [
+        "Cooler"
+      ],
+      "material": "Plate"
+    }
+  },
+  "materials": {
+    "AirRoom": {
+      "density": 1.2,
+      "specialHeat": 1005,
+      "thermal": 0.026,
+      "viscosity": 0.0000182
+    },
+    "AirHot": {
+      "density": "from_inlet",
+      "specialHeat": 1008,
+      "thermal": 0.029,
+      "viscosity": 0.00002
+    },
+    "Plate": {
+      "density": 2680,
+      "specialHeat": 890,
+      "thermal": 180
+    }
+  },
+  "boundary_count": 13,
+  "openings": [
+    "SlotA",
+    "SlotB"
+  ],
+  "pump_walls": [
+    "Heater"
+  ],
+  "branches": [
+    {
+      "region": "Line",
+      "inlet": "Supply",
+      "outlet": "Exit",
+      "actual_L_min": 12,
+      "inlet_C": 70,
+      "monitors": [
+        "Before",
+        "After",
+        "Delivery"
+      ]
+    }
+  ],
+  "fans": [
+    {
+      "source": "FanFace",
+      "target": "AirSink",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "pq_m3_s_Pa": [
+        [
+          0,
+          100
+        ],
+        [
+          0.02,
+          50
+        ],
+        [
+          0.04,
+          0
+        ]
+      ],
+      "relax": 0.1
+    }
+  ],
+  "pairs": [
+    [
+      "AirFeed",
+      "FanIn"
+    ],
+    [
+      "FanFace",
+      "AirSink"
+    ],
+    [
+      "Bore",
+      "InnerWall"
+    ],
+    [
+      "Wetted",
+      "Fins"
+    ]
+  ]
+}
