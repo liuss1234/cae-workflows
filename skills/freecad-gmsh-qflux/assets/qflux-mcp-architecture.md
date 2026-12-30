@@ -6,8 +6,8 @@
 
 > **固化说明（2026-12-11）**
 >
-> - 本文原为本地知识库文档，现随技能与仓库分发；正文保持 2026-12-07 分析原貌。
-> - 文内 `../mcp/...`、`../txEditor/...`、`../qfxPyApi/...`、`../qfxLocalControl/...` 等相对链接以 **QFLUX 源码树根目录** 为基准，在技能目录或仓库内不会解析为可点击文件，仅作源码定位线索。
+> - 本文原为本地知识库文档，现随技能与仓库分发；技术内容保持 2026-12-07 版本；包外路径按文字保留。
+> - 文内 `../mcp/...`、`../txEditor/...`、`../qfxPyApi/...`、`../qfxLocalControl/...` 等源码路径以 **QFLUX 源码树根目录** 为基准，不属于本仓库文件，仅作定位线索。
 > - 第 13 章引用的 `qflux-mcp-regression-test-guide.md`、`qflux-mcp-reflection-issues-analysis.md` 未随包分发。
 
 ## 1. 目的与核心结论
@@ -87,7 +87,7 @@ MCP 客户端启动 qflux-mcp.exe
 
 `server.py` 在加载时创建 `FastMCP`，注册工具、资源和 instructions。Skill 目录存在时，instructions 额外提示 agent 读取随包 Skill。
 
-源码入口：[stdio 服务入口](../mcp/qflux_mcp/__main__.py)、[工具与 instructions 注册](../mcp/qflux_mcp/server.py)。
+源码入口：stdio 服务入口（`../mcp/qflux_mcp/__main__.py`）、工具与 instructions 注册（`../mcp/qflux_mcp/server.py`）。
 
 ### 3.2 当前工具分组
 
@@ -130,7 +130,7 @@ QFlux 启用本机控制后发布 `gui-<pid>.json`。以下仅展示字段结构
 
 因此，`QFLUX_MCP_HOST_DIR` 不能作为同时控制 sidecar 与 GUI 描述文件目录的配置。
 
-源码入口：[描述文件读取](../mcp/qflux_mcp/bridge.py)、[描述文件发布](../qfxLocalControl/qfxMcpHost.cpp)。
+源码入口：描述文件读取（`../mcp/qflux_mcp/bridge.py`）、描述文件发布（`../qfxLocalControl/qfxMcpHost.cpp`）。
 
 ### 4.2 发现与验证
 
@@ -183,7 +183,7 @@ ensure_qflux_host()
 
 QFlux 是分离进程，不继承 MCP stdio。MCP 客户端断开不等于 QFlux 退出。停止和重启还受当前 sidecar 进程内的启动所有权校验约束。
 
-源码入口：[宿主管理](../mcp/qflux_mcp/launcher.py)、[GUI 启动阶段](../txEditor/Startup/applicationStartup.cpp)。
+源码入口：宿主管理（`../mcp/qflux_mcp/launcher.py`）、GUI 启动阶段（`../txEditor/Startup/applicationStartup.cpp`）。
 
 ## 5. 接口知识流
 
@@ -214,7 +214,7 @@ Skill 可以通过 `get_qflux_skill()` 或 MCP 资源读取；完整模块声明
 
 默认声明目录由 sidecar 可执行文件位置推导，`QFLUX_PYAPI_STUB_DIR` 可以覆盖。声明不是从当前所选宿主实时反射得到的。当前 `_api_catalog()` 每次创建新的 `ApiCatalog`，会重新读取并解析声明目录。
 
-源码入口：[声明目录和查询工具](../mcp/qflux_mcp/server.py)、[符号解析和检索](../mcp/qflux_mcp/api_catalog.py)。
+源码入口：声明目录和查询工具（`../mcp/qflux_mcp/server.py`）、符号解析和检索（`../mcp/qflux_mcp/api_catalog.py`）。
 
 ### 5.3 当前检索行为
 
@@ -269,7 +269,7 @@ run_qfx_python(code)
 
 外层 MCP JSON-RPC 与内部桥接各自有请求标识。`BridgeClient` 检查内部响应 ID，并把内部失败转换为异常。
 
-源码入口：[Python 工具路由](../mcp/qflux_mcp/server.py)、[TCP 客户端](../mcp/qflux_mcp/bridge.py)、[C++ 协议处理](../qfxLocalControl/qfxMcpHost.cpp)、[GUI 执行器](../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp)。
+源码入口：Python 工具路由（`../mcp/qflux_mcp/server.py`）、TCP 客户端（`../mcp/qflux_mcp/bridge.py`）、C++ 协议处理（`../qfxLocalControl/qfxMcpHost.cpp`）、GUI 执行器（`../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp`）。
 
 ### 6.2 内嵌 Python 执行
 
@@ -286,7 +286,7 @@ PythonEngine::ExecStringCapture()
 
 `__main__.__dict__` 跨调用保留，变量不是按每次请求创建。`reset_qfx_python_context()` 清空该宿主 Python 主模块字典，不会重新创建模型或重启解释器。
 
-源码入口：[PythonEngine](../qfxPyApi/qfxPythonEngine.cpp)。
+源码入口：PythonEngine（`../qfxPyApi/qfxPythonEngine.cpp`）。
 
 ### 6.3 命令修改路径
 
@@ -308,7 +308,7 @@ qxcmd.ICmdXXX(...)
 
 例如 `ICmdSetPostFaceResultScalar::execute()` 检查目标对象和标量，保存旧属性，更新云图变量和显示配置，构建相关数据，再发送 `PostVizInfoPropertyChanged` 消息。
 
-源码入口：[命令绑定](../qfxPyApi/Include/qfxCmdPyBindingUtils.h)、[命令栈声明](../Include/qxCmd/Include/cmdManager.h)、[后处理命令实现](../qfxCmd/ICmdPostMesh.cpp)。
+源码入口：命令绑定（`../qfxPyApi/Include/qfxCmdPyBindingUtils.h`）、命令栈声明（`../Include/qxCmd/Include/cmdManager.h`）、后处理命令实现（`../qfxCmd/ICmdPostMesh.cpp`）。
 
 ### 6.4 模型查询路径
 
@@ -324,7 +324,7 @@ runtime.getActiveModel()
 
 `qxmod` 部分类型也暴露可写属性；“修改优先走 qxcmd”是使用约定，不能将整个 `qxmod` 视为技术上只读的接口。
 
-源码入口：[runtime 模型绑定](../qfxPyApi/qfxModPyBindingRuntime.cpp)、[qfxPyApi 模块定义](../qfxPyApi/qfxApiPyBinding.cpp)。
+源码入口：runtime 模型绑定（`../qfxPyApi/qfxModPyBindingRuntime.cpp`）、qfxPyApi 模块定义（`../qfxPyApi/qfxApiPyBinding.cpp`）。
 
 ### 6.5 单次操作时序
 
@@ -385,7 +385,7 @@ Python 失败时，`ExecStringCapture()` 会捕获已有输出，GUI executor �
 
 因此，失败前的部分 `stdout/stderr` 可能在桥接层丢失。脚本中已发生的模型修改也不会因为响应失败自动回滚。
 
-源码入口：[执行结果封装](../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp)、[桥接成功和失败分支](../qfxLocalControl/qfxMcpHost.cpp)。
+源码入口：执行结果封装（`../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp`）、桥接成功和失败分支（`../qfxLocalControl/qfxMcpHost.cpp`）。
 
 ## 8. 离线脚本与命令录制
 
@@ -410,7 +410,7 @@ agent 生成 Python
 
 `run_qfx_python()` 不自动调用离线校验器。先读声明、先查询模型、每次单项操作和修改后回读，主要由 instructions 与 Skill 约束，尚未形成服务端强制状态机。
 
-源码入口：[离线校验与保存](../mcp/qflux_mcp/script_tools.py)。
+源码入口：离线校验与保存（`../mcp/qflux_mcp/script_tools.py`）。
 
 ### 8.2 命令脚本录制链
 
@@ -437,7 +437,7 @@ start / stop / get_qfx_script_recording_state
 
 录制使用宿主全局命令栈状态，停止工具也会影响 GUI 开启的录制。它不是会话隔离的录制器，也不同于 `save_qfx_script()` 保存 agent 生成的 Python。
 
-源码入口：[录制控制](../txEditor/McpExecutor/qfxScriptRecording.cpp)。
+源码入口：录制控制（`../txEditor/McpExecutor/qfxScriptRecording.cpp`）。
 
 ## 9. 状态、线程与生命周期
 
@@ -501,7 +501,7 @@ qxcmd.ICmdOpenCase(NonexistentParameter=123)
 
 这会将参数契约问题推迟到真实宿主运行阶段。应检查反射绑定向 stub 生成器提供签名的链路，而不只是搜索展示。
 
-相关入口：[命令绑定](../qfxPyApi/Include/qfxCmdPyBindingUtils.h)、[发布声明](../Bin/x64/Release/qfxPyApi/qxcmd.pyi)、[声明同步脚本](../scripts/sync_qfxPyApi_stubs.py)。
+相关入口：命令绑定（`../qfxPyApi/Include/qfxCmdPyBindingUtils.h`）、发布声明（`../Bin/x64/Release/qfxPyApi/qxcmd.pyi`）、声明同步脚本（`../scripts/sync_qfxPyApi_stubs.py`）。
 
 ### 10.2 版本与状态边界
 
@@ -579,20 +579,20 @@ python -c "import sys,unittest; sys.path.insert(0,'mcp/tests'); names=['test_api
 
 | 内容 | 文件及主要符号 |
 |---|---|
-| MCP 传输入口 | [__main__.py](../mcp/qflux_mcp/__main__.py)：`_stdio_server`、`_run_stdio` |
-| 工具与会话路由 | [server.py](../mcp/qflux_mcp/server.py)：`_selected_client`、`run_qfx_python` |
-| 宿主管理 | [launcher.py](../mcp/qflux_mcp/launcher.py)：`live_hosts`、`ensure_host`、`stop_host` |
-| 桥接客户端 | [bridge.py](../mcp/qflux_mcp/bridge.py)：`HostDescriptor`、`BridgeClient.request` |
-| API 检索 | [api_catalog.py](../mcp/qflux_mcp/api_catalog.py)：`ApiCatalog` |
-| Skill 发布 | [skill_bundle.py](../mcp/qflux_mcp/skill_bundle.py) |
-| 离线脚本 | [script_tools.py](../mcp/qflux_mcp/script_tools.py)：`validate_script`、`save_script` |
-| C++ 桥接 | [qfxMcpHost.cpp](../qfxLocalControl/qfxMcpHost.cpp)：`McpHost::Impl` |
-| GUI 宿主启动 | [applicationStartup.cpp](../txEditor/Startup/applicationStartup.cpp)：`StartLocalControl` 阶段 |
-| GUI 线程执行 | [qfxGuiMcpExecutor.cpp](../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp)：`Execute`、`executeOnGuiThread` |
-| 命令录制 | [qfxScriptRecording.cpp](../txEditor/McpExecutor/qfxScriptRecording.cpp)：`ExecuteQfxScriptRecordingRequest` |
-| Python 执行 | [qfxPythonEngine.cpp](../qfxPyApi/qfxPythonEngine.cpp)：`ExecStringCapture`、`ResetGlobals` |
-| 命令绑定 | [qfxCmdPyBindingUtils.h](../qfxPyApi/Include/qfxCmdPyBindingUtils.h)：`BindRuntimeCommand`、`ExecuteBoundCommand` |
-| 模型查询 | [qfxModPyBindingRuntime.cpp](../qfxPyApi/qfxModPyBindingRuntime.cpp)：`getActiveModel` |
-| 使用和部署 | [mcp/README.md](../mcp/README.md) |
-| 回归验收 | [qflux-mcp 回归测试指南](qflux-mcp-regression-test-guide.md) |
-| 反射分析 | [qflux-mcp 反射问题分析](qflux-mcp-reflection-issues-analysis.md) |
+| MCP 传输入口 | __main__.py（`../mcp/qflux_mcp/__main__.py`）：`_stdio_server`、`_run_stdio` |
+| 工具与会话路由 | server.py（`../mcp/qflux_mcp/server.py`）：`_selected_client`、`run_qfx_python` |
+| 宿主管理 | launcher.py（`../mcp/qflux_mcp/launcher.py`）：`live_hosts`、`ensure_host`、`stop_host` |
+| 桥接客户端 | bridge.py（`../mcp/qflux_mcp/bridge.py`）：`HostDescriptor`、`BridgeClient.request` |
+| API 检索 | api_catalog.py（`../mcp/qflux_mcp/api_catalog.py`）：`ApiCatalog` |
+| Skill 发布 | skill_bundle.py（`../mcp/qflux_mcp/skill_bundle.py`） |
+| 离线脚本 | script_tools.py（`../mcp/qflux_mcp/script_tools.py`）：`validate_script`、`save_script` |
+| C++ 桥接 | qfxMcpHost.cpp（`../qfxLocalControl/qfxMcpHost.cpp`）：`McpHost::Impl` |
+| GUI 宿主启动 | applicationStartup.cpp（`../txEditor/Startup/applicationStartup.cpp`）：`StartLocalControl` 阶段 |
+| GUI 线程执行 | qfxGuiMcpExecutor.cpp（`../txEditor/McpExecutor/qfxGuiMcpExecutor.cpp`）：`Execute`、`executeOnGuiThread` |
+| 命令录制 | qfxScriptRecording.cpp（`../txEditor/McpExecutor/qfxScriptRecording.cpp`）：`ExecuteQfxScriptRecordingRequest` |
+| Python 执行 | qfxPythonEngine.cpp（`../qfxPyApi/qfxPythonEngine.cpp`）：`ExecStringCapture`、`ResetGlobals` |
+| 命令绑定 | qfxCmdPyBindingUtils.h（`../qfxPyApi/Include/qfxCmdPyBindingUtils.h`）：`BindRuntimeCommand`、`ExecuteBoundCommand` |
+| 模型查询 | qfxModPyBindingRuntime.cpp（`../qfxPyApi/qfxModPyBindingRuntime.cpp`）：`getActiveModel` |
+| 使用和部署 | mcp/README.md（`../mcp/README.md`） |
+| 回归验收 | qflux-mcp 回归测试指南（`qflux-mcp-regression-test-guide.md`） |
+| 反射分析 | qflux-mcp 反射问题分析（`qflux-mcp-reflection-issues-analysis.md`） |

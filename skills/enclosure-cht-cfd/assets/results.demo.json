@@ -1,0 +1,112 @@
+{
+  "source": "synthetic",
+  "conditions": "双路热管等效算例，所有数值均为构造数据，测试报告生成和异常提示。",
+  "limits": {
+    "mass_pct": 0.5,
+    "heat_pct": 2,
+    "drift_K": 0.2
+  },
+  "cases": [
+    {
+      "id": "A",
+      "step": 800,
+      "window": 100,
+      "sections": "cut-v1",
+      "issues": [
+        "换热面出现异常温度，须复核同位置两侧记录"
+      ],
+      "fan_m3h": [
+        80,
+        82
+      ],
+      "vents": {
+        "all": {
+          "in_m3h": 12,
+          "out_m3h": 12
+        },
+        "left": {
+          "in_m3h": 9,
+          "out_m3h": 3
+        },
+        "right": {
+          "in_m3h": 3,
+          "out_m3h": 9
+        }
+      },
+      "lines": {
+        "L": {
+          "pump_C": 70,
+          "hx_in_C": 50,
+          "hx_out_C": 32,
+          "delivery_C": 33,
+          "earlier_delivery_C": 32.9,
+          "signed_in_kg_s": -0.000325,
+          "signed_out_kg_s": 0.000325,
+          "metal_in_W": null,
+          "metal_out_W": null
+        },
+        "R": {
+          "pump_C": 70,
+          "hx_in_C": 51,
+          "hx_out_C": 32,
+          "delivery_C": 33,
+          "earlier_delivery_C": 32.9,
+          "signed_in_kg_s": -0.000325,
+          "signed_out_kg_s": 0.000325,
+          "metal_in_W": 6.2,
+          "metal_out_W": 6.1
+        }
+      }
+    },
+    {
+      "id": "B",
+      "step": 800,
+      "window": 100,
+      "sections": "cut-v1",
+      "issues": [],
+      "fan_m3h": [
+        81,
+        82
+      ],
+      "vents": {
+        "all": {
+          "in_m3h": 8,
+          "out_m3h": 8
+        },
+        "left": {
+          "in_m3h": 2,
+          "out_m3h": 6
+        },
+        "right": {
+          "in_m3h": 6,
+          "out_m3h": 2
+        }
+      },
+      "lines": {
+        "L": {
+          "pump_C": 70,
+          "hx_in_C": 53,
+          "hx_out_C": 40,
+          "delivery_C": 39,
+          "earlier_delivery_C": 38,
+          "signed_in_kg_s": -0.000325,
+          "signed_out_kg_s": 0.000325,
+          "metal_in_W": 4,
+          "metal_out_W": 3
+        },
+        "R": {
+          "pump_C": 70,
+          "hx_in_C": 54,
+          "hx_out_C": 40,
+          "delivery_C": 39,
+          "earlier_delivery_C": 38.95,
+          "signed_in_kg_s": -0.000325,
+          "signed_out_kg_s": 0.000325,
+          "metal_in_W": 4.5,
+          "metal_out_W": 4.45
+        }
+      }
+    }
+  ],
+  "views": []
+}

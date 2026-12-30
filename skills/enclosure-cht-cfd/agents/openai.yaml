@@ -1,0 +1,6 @@
+interface:
+  display_name: "机箱与气路共轭传热"
+  short_description: "核查风冷机箱、工艺气路与翅片的几何网格、QFlux 设置、原生出图和热收支"
+  default_prompt: "使用 $enclosure-cht-cfd 按当前证据检查设备机箱与工艺气路，只完成指定阶段并报告未验证项。"
+policy:
+  allow_implicit_invocation: true

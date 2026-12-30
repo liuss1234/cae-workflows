@@ -10,6 +10,7 @@
 | [fluent-cae](skills/fluent-cae/SKILL.md) | Fluent 经验工作流：局部区域统计、边界条件复用和跨网格初场插值 | 面向公开 CFD 经验的可迁移操作整理；菜单、TUI 和变量名称需按 Fluent 版本复核 |
 | [pointwise-cae](skills/pointwise-cae/SKILL.md) | Pointwise 经验工作流：NACA0012 几何、C-H 结构网格、T-Rex 边界层和局部加密 | 用于公开翼型教学和网格策略整理；不包含商业软件安装包、许可配置或产品网格验收结论 |
 | [tecplot-cae](skills/tecplot-cae/SKILL.md) | Tecplot 经验工作流：Fluent 三维数据分开导出、局部切面和局部三维流线 | 面向后处理显示与数据组织；插值和消隐不等于增加物理精度或裁剪原始求解数据 |
+| [enclosure-cht-cfd](skills/enclosure-cht-cfd/SKILL.md) | 风冷机箱与工艺气路共轭传热：保流道清理、STAR 切割体、QFlux 回读、MCP 原生出图、通风和热收支对比 | 稳态常物性诊断；脚本不自动求解，合成示例不代表产品验证，不预测分离纯度 |
 | [oven-fluid-cfd](skills/oven-fluid-cfd/SKILL.md) | 烘箱供风域抽取、保形简化、挡片恢复、STAR切割体层覆盖、QFlux/Slurm诊断及逐出口风量统计 | 供风腔与多排风嘴；附真实失败/未收敛记录，不代替传热、回风全域或精度验证 |
 | [fan-cfd](skills/fan-cfd/SKILL.md) | 风扇行业入口：几何清理、流体分区、STAR/Gmsh 网格、QFlux MRF 计算及风量/云图交付 | 单转子多区多接口适配；具体几何、软件版本及物理有效性需按案例验证 |
 | [cfd-debugging](skills/cfd-debugging/SKILL.md) | CFD 调试经验：求解发散、收敛异常、网格质量与边界条件错误的诊断排查 | 面向已建好网格和工程的数值异常排查；建模、网格和交付阶段由各自技能负责 |
